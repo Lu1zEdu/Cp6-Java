@@ -1,0 +1,40 @@
+<th:block th:insert="~{fragments/header :: common-header('Meus Pedidos')}" xmlns:th="http://www.w3.org/1999/xhtml"></th:block>
+
+<h2>Meus Pedidos</h2>
+
+<div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+<div th:if="${orders.isEmpty()}" class="alert alert-info">
+    Você ainda não fez nenhum pedido.
+</div>
+
+<table class="table table-striped" th:unless="${orders.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Pedido ID</th>
+        <th>Produto</th>
+        <th>Vendido por</th>
+        <th>Qtd.</th>
+        <th>Total (R$)</th>
+        <th>Status</th>
+        <th>Data</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}">1001</td>
+        <td th:text="${order.productName}">Produto</td>
+        <td th:text="${order.storeName}">Loja</td>
+        <td th:text="${order.quantity}">1</td>
+        <td th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'POINT', 2, 'COMMA')}">99,99</td>
+        <td>
+                <span class="badge"
+                      th:classappend="${order.status == 'PAID' ? 'bg-success' : 'bg-warning'}"
+                      th:text="${order.status}">PENDING</span>
+        </td>
+        <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Data</td>
+    </tr>
+    </tbody>
+</table>
+
+<th:block th:insert="~{fragments/footer}"></th:block>

@@ -1,0 +1,26 @@
+<th:block th:insert="~{fragments/header :: common-header('Admin: Novo Produto')}"
+          xmlns:th="http://www.w3.org/1999/xhtml"></th:block>
+
+<h2>(Admin) Cadastrar Produto Base</h2>
+<form th:action="@{/admin/products/save}" method="POST" th:object="${product}">
+    <div class="mb-3">
+        <label for="name" class="form-label">Nome do Produto</label>
+        <input type="text" class="form-control" id="name" th:field="*{name}" required>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Descrição</label>
+        <textarea class="form-control" id="description" rows="3" th:field="*{description}"></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="category" class="form-label">Categoria</label>
+        <select class="form-select" id="category" th:field="*{category}" required>
+            <option value="">Selecione...</option>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat}"
+                    th:text="${cat}">ELETRONICOS</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+</form>
+
+<th:block th:insert="~{fragments/footer}"></th:block>

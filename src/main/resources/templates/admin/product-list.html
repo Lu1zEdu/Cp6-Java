@@ -1,0 +1,20 @@
+<th:block th:insert="~{fragments/header :: common-header('Admin: Lista de Produtos')}"
+          xmlns:th="http://www.w3.org/1999/xhtml"></th:block>
+<h2>(Admin) Lista de Produtos Base</h2>
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="prod : ${products}">
+        <td th:text="${prod.id}">1</td>
+        <td th:text="${prod.name}">Produto</td>
+        <td th:text="${prod.category}">Categoria</td>
+    </tr>
+    </tbody>
+</table>
+<th:block th:insert="~{fragments/footer}"></th:block>
