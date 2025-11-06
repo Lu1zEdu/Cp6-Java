@@ -1,32 +1,39 @@
-<th:block th:insert="~{fragments/header :: common-header('Loja: Novo Anúncio')}"
-          xmlns:th="http://www.w3.org/1999/xhtml"></th:block>
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: common_head('Loja: Novo Anúncio')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: common_nav}"></nav>
 
-<h2>(Loja) Criar Novo Anúncio</h2>
-<form th:action="@{/store/ads/save}" method="POST" th:object="${ad}">
+<div class="container">
+    <h2>(Loja) Criar Novo Anúncio</h2>
+    <form th:action="@{/store/ads/save}" method="POST" th:object="${ad}">
 
-    <input type="hidden" th:field="*{storeId}" th:value="${lojaUserId}" />
+        <input type="hidden" th:field="*{storeId}" th:value="${lojaUserId}" />
 
-    <div class="mb-3">
-        <label for="productId" class="form-label">Produto (Base)</label>
-        <select class="form-select" id="productId" th:field="*{productId}" required>
-            <option value="">Selecione o produto que você quer vender...</option>
-            <option th:each="prod : ${products}"
-                    th:value="${prod.id}"
-                    th:text="${prod.name} + ' (Cat: ' + ${prod.category} + ')'">
-                iPhone 15
-            </option>
-        </select>
-    </div>
-    <div class="mb-3">
-        <label for="price" class="form-label">Preço (R$)</label>
-        <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}" required>
-    </div>
-    <div class="mb-3">
-        <label for="stockQuantity" class="form-label">Quantidade em Estoque</label>
-        <input type="number" class="form-control" id="stockQuantity" th:field="*{stockQuantity}" required>
-    </div>
+        <div class="mb-3">
+            <label for="productId" class="form-label">Produto (Base)</label>
+            <select class="form-select" id="productId" th:field="*{productId}" required>
+                <option value="">Selecione o produto que você quer vender...</option>
+                <option th:each="prod : ${products}"
+                        th:value="${prod.id}"
+                        th:text="${prod.name} + ' (Cat: ' + ${prod.category} + ')'">
+                </option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="price" class="form-label">Preço (R$)</label>
+            <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}" required>
+        </div>
+        <div class="mb-3">
+            <label for="stockQuantity" class="form-label">Quantidade em Estoque</label>
+            <input type="number" class="form-control" id="stockQuantity" th:field="*{stockQuantity}" required>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Publicar Anúncio</button>
-</form>
+        <button type="submit" class="btn btn-primary">Publicar Anúncio</button>
+    </form>
+</div>
 
-<th:block th:insert="~{fragments/footer}"></th:block>
+<footer th:replace="~{fragments/footer :: common_footer}"></footer>
+<div th:replace="~{fragments/footer :: common_scripts}"></div>
+</body>
+</html>

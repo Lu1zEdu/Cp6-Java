@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: common_head('Admin: Novo Usuário')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: common_nav}"></nav>
+
+<div class="container">
+    <h2>(Admin) Criar Novo Usuário/Loja</h2>
+    <form th:action="@{/admin/users/save}" method="POST" th:object="${user}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" th:field="*{email}" required>
+        </div>
+        <div class="mb-3">
+            <label for="role" class="form-label">Tipo de Usuário</label>
+            <select class="form-select" id="role" th:field="*{role}" required>
+                <option value="">Selecione...</option>
+                <option th:each="role : ${roles}"
+                        th:value="${role}"
+                        th:text="${role}">CLIENTE</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar Usuário</button>
+    </form>
+</div>
+
+<footer th:replace="~{fragments/footer :: common_footer}"></footer>
+<div th:replace="~{fragments/footer :: common_scripts}"></div>
+</body>
+</html>

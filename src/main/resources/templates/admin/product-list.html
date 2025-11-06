@@ -1,20 +1,32 @@
-<th:block th:insert="~{fragments/header :: common-header('Admin: Lista de Produtos')}"
-          xmlns:th="http://www.w3.org/1999/xhtml"></th:block>
-<h2>(Admin) Lista de Produtos Base</h2>
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>Categoria</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="prod : ${products}">
-        <td th:text="${prod.id}">1</td>
-        <td th:text="${prod.name}">Produto</td>
-        <td th:text="${prod.category}">Categoria</td>
-    </tr>
-    </tbody>
-</table>
-<th:block th:insert="~{fragments/footer}"></th:block>
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: common_head('Admin: Lista de Usuários')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: common_nav}"></nav>
+
+<div class="container">
+    <h2>(Admin) Lista de Usuários</h2>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Tipo (Role)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.name}">Nome User</td>
+            <td th:text="${user.email}">email@</td>
+            <td th:text="${user.role}">CLIENTE</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/footer :: common_footer}"></footer>
+<div th:replace="~{fragments/footer :: common_scripts}"></div>
+</body>
+</html>
